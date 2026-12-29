@@ -1,0 +1,13 @@
+.git
+.gitignore
+README.md
+render.yaml
+instance/
+frontend/node_modules
+frontend/dist
+**/__pycache__
+*.py[cod]
+backend/celerybeat-schedule*
+.env
+.env.*
+*.log

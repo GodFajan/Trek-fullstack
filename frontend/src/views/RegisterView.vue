@@ -53,7 +53,7 @@ const handleRegister = async () => {
     error.value = ''
     success.value = ''
     try {
-        const res = await axios.post('http://127.0.0.1:5000/register', {
+        const res = await axios.post('/register', {
             name: name.value,
             email: email.value,
             password: password.value,

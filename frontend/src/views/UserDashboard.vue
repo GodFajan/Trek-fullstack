@@ -156,7 +156,7 @@ const authHeaders = () => ({
 
 const fetchUserDashboard = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:5000/user_login', authHeaders())
+    const res = await axios.get('/user_login', authHeaders())
     user.value = res.data.t1_user
     bookings.value = res.data.my_bookings
     profileForm.value = {
@@ -172,7 +172,7 @@ const fetchUserDashboard = async () => {
 
 const fetchTreks = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:5000/all_treks', authHeaders())
+    const res = await axios.get('/all_treks', authHeaders())
     treks.value = res.data.all_t
   } catch (err) {
     error.value = err.response?.data?.message || 'Failed to load treks'
@@ -187,7 +187,7 @@ const searchTreks = async () => {
   if (!params.toString()) return fetchTreks()
 
   try {
-    const res = await axios.get(`http://127.0.0.1:5000/search_treks?${params.toString()}`, authHeaders())
+    const res = await axios.get(`/search_treks?${params.toString()}`, authHeaders())
     treks.value = res.data.treks
   } catch (err) {
     error.value = err.response?.data?.message || 'Search failed'
@@ -204,7 +204,7 @@ const bookTrek = async (trekId) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.post(`http://127.0.0.1:5000/book_trek/${trekId}`, {}, authHeaders())
+    const res = await axios.post(`/book_trek/${trekId}`, {}, authHeaders())
     message.value = res.data.message
     fetchUserDashboard()
     fetchTreks()
@@ -221,7 +221,7 @@ const updateProfile = async () => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.put('http://127.0.0.1:5000/edit_profile', profileForm.value, authHeaders())
+    const res = await axios.put('/edit_profile', profileForm.value, authHeaders())
     message.value = res.data.message
     showProfile.value = false
     fetchUserDashboard()
@@ -240,11 +240,11 @@ const expCsv = async () => {
   error.value = ''
   message.value = 'Exporting CSV...'
   try {
-    const r = await axios.post('http://127.0.0.1:5000/export_csv', {}, authHeaders())
+    const r = await axios.post('/export_csv', {}, authHeaders())
     const tid = r.data.tid
 
     const iv = setInterval(async () => {
-      const res = await axios.get(`http://127.0.0.1:5000/download_csv/${tid}`, {
+      const res = await axios.get(`/download_csv/${tid}`, {
         ...authHeaders(),
         responseType: 'blob'
       })

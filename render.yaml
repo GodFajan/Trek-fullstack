@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: trek-fullstack
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ENABLE_BEAT
+        value: "false"

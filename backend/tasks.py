@@ -6,7 +6,11 @@ from email.message import EmailMessage
 from celery import Celery
 from celery.schedules import crontab
 
-cel = Celery("tms", broker="redis://localhost:6379/0", backend="redis://localhost:6379/0")
+cel = Celery(
+    "tms",
+    broker=os.environ.get("REDIS_URL", "redis://localhost:6379/0"),
+    backend=os.environ.get("REDIS_URL", "redis://localhost:6379/0"),
+)
 
 cel.conf.beat_schedule = {
     "daily-rem": {
@@ -25,7 +29,7 @@ def send_m(to, sub, body, is_html=False):
     m["From"] = "admin@tms.com"
     m["To"] = to
     m.set_content(body, subtype="html" if is_html else "plain")
-    with smtplib.SMTP("localhost", 1025) as s:
+    with smtplib.SMTP(os.environ.get("SMTP_HOST", "localhost"), int(os.environ.get("SMTP_PORT", 1025))) as s:
         s.send_message(m)
 
 @cel.task

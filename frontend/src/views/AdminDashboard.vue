@@ -284,7 +284,7 @@ const authHeaders = () => ({
 
 const fetchStats = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:5000/admin_login', authHeaders())
+    const res = await axios.get('/admin_login', authHeaders())
     stats.value = res.data
   } catch (err) {
     error.value = err.response?.data?.message || 'Failed to load stats'
@@ -293,7 +293,7 @@ const fetchStats = async () => {
 
 const fetchTreks = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:5000/all_treks', authHeaders())
+    const res = await axios.get('/all_treks', authHeaders())
     treks.value = res.data.all_t
   } catch (err) {
     error.value = err.response?.data?.message || 'Failed to load treks'
@@ -303,7 +303,7 @@ const fetchTreks = async () => {
 const searchTreks = async () => {
   if (!searchQuery.value.trim()) return fetchTreks()
   try {
-    const res = await axios.get(`http://127.0.0.1:5000/search_treks?q=${searchQuery.value}`, authHeaders())
+    const res = await axios.get(`/search_treks?q=${searchQuery.value}`, authHeaders())
     treks.value = res.data.treks
   } catch (err) {
     error.value = err.response?.data?.message || 'Search failed'
@@ -346,8 +346,8 @@ const saveTrek = async () => {
   message.value = ''
   try {
     const url = editingId.value
-      ? `http://127.0.0.1:5000/edit_trek/${editingId.value}`
-      : 'http://127.0.0.1:5000/trek_add'
+      ? `/edit_trek/${editingId.value}`
+      : '/trek_add'
 
     const res = await axios.post(url, form.value, authHeaders())
     message.value = res.data.message
@@ -364,7 +364,7 @@ const deleteTrek = async (id) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.delete(`http://127.0.0.1:5000/delete_trek/${id}`, authHeaders())
+    const res = await axios.delete(`/delete_trek/${id}`, authHeaders())
     message.value = res.data.message
     fetchTreks()
     fetchStats()
@@ -393,7 +393,7 @@ const staffForm = ref({
 
 const fetchUsers = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:5000/all_staffs_users', authHeaders())
+    const res = await axios.get('/all_staffs_users', authHeaders())
     users.value = res.data.all_u
   } catch (err) {
     error.value = err.response?.data?.message || 'Failed to load users'
@@ -408,7 +408,7 @@ const searchUsers = async () => {
   if (!params.toString()) return fetchUsers()
 
   try {
-    const res = await axios.get(`http://127.0.0.1:5000/search_users?${params.toString()}`, authHeaders())
+    const res = await axios.get(`/search_users?${params.toString()}`, authHeaders())
     users.value = res.data.users
   } catch (err) {
     error.value = err.response?.data?.message || 'User search failed'
@@ -425,7 +425,7 @@ const addStaff = async () => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.post('http://127.0.0.1:5000/add_staff', staffForm.value, authHeaders())
+    const res = await axios.post('/add_staff', staffForm.value, authHeaders())
     message.value = res.data.message
     showStaffForm.value = false
     staffForm.value = { name: '', email: '', password: '', phone: '', address: '' }
@@ -440,7 +440,7 @@ const approveUser = async (id) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.post(`http://127.0.0.1:5000/approve/${id}`, {}, authHeaders())
+    const res = await axios.post(`/approve/${id}`, {}, authHeaders())
     message.value = res.data.message
     fetchUsers()
     fetchStats()
@@ -453,7 +453,7 @@ const blacklistUser = async (id) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.post(`http://127.0.0.1:5000/blacklist/${id}`, {}, authHeaders())
+    const res = await axios.post(`/blacklist/${id}`, {}, authHeaders())
     message.value = res.data.message
     fetchUsers()
     fetchStats()
@@ -466,7 +466,7 @@ const rejectUser = async (id) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.delete(`http://127.0.0.1:5000/reject/${id}`, authHeaders())
+    const res = await axios.delete(`/reject/${id}`, authHeaders())
     message.value = res.data.message
     fetchUsers()
     fetchStats()

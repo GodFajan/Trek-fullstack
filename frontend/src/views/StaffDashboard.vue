@@ -155,7 +155,7 @@ const authHeaders = () => ({
 
 const fetchDashboard = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:5000/staff_login', authHeaders())
+    const res = await axios.get('/staff_login', authHeaders())
     staff.value = res.data.t2_user
     stats.value = {
       ass_treks: res.data.ass_treks,
@@ -172,7 +172,7 @@ const manageTrek = async (trekId) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.get(`http://127.0.0.1:5000/staff_mng/${trekId}`, authHeaders())
+    const res = await axios.get(`/staff_mng/${trekId}`, authHeaders())
     selectedTrek.value = res.data.t
     participants.value = res.data.participants
     editForm.value = {
@@ -189,7 +189,7 @@ const updateTrek = async () => {
   message.value = ''
   try {
     const res = await axios.post(
-      `http://127.0.0.1:5000/staff_mng/${selectedTrek.value.trek_id}`,
+      `/staff_mng/${selectedTrek.value.trek_id}`,
       editForm.value,
       authHeaders()
     )
@@ -204,7 +204,7 @@ const markCompleted = async (trekId) => {
   error.value = ''
   message.value = ''
   try {
-    const res = await axios.post(`http://127.0.0.1:5000/mark_completed/${trekId}`, {}, authHeaders())
+    const res = await axios.post(`/mark_completed/${trekId}`, {}, authHeaders())
     message.value = res.data.message
     selectedTrek.value = null
     fetchDashboard()

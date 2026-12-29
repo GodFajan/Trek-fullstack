@@ -34,7 +34,7 @@ const router = useRouter();
 const handleLogin = async () => {
     error.value = ''
     try {
-        const res = await axios.post('http://127.0.0.1:5000/login', {
+        const res = await axios.post('/login', {
             email: email.value,
             password: password.value
         });
